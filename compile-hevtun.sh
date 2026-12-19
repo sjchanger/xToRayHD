@@ -24,7 +24,7 @@ pushd "$TMPDIR"
 ln -s "$__dir/hev-socks5-tunnel" jni/hev-socks5-tunnel
 
 # 1) JNI shared library (libhev-socks5-tunnel.so) — loaded in-process by
-#    com.v2ray.ang.service.TProxyService for the VpnService hev tun mode.
+#    app.xtoray.hd.service.TProxyService for the VpnService hev tun mode.
 echo 'include $(call all-subdir-makefiles)' > jni/Android.mk
 
 "$NDK_HOME/ndk-build" \
@@ -38,7 +38,7 @@ echo 'include $(call all-subdir-makefiles)' > jni/Android.mk
     "APP_LDFLAGS=-Wl,--build-id=none -Wl,--hash-style=gnu" \
 
 # 2) Standalone executable (libhevsockstun.so) — run as a separate root
-#    process by com.v2ray.ang.core.root for the Root run mode. Same hev source,
+#    process by app.xtoray.hd.core.root for the Root run mode. Same hev source,
 #    no -DENABLE_LIBRARY so hev-main.c's main() is built, and BUILD_EXECUTABLE
 #    instead of a shared library. It creates its own tun and reads a YAML config.
 cat > jni/exec.mk <<'EXECMK'

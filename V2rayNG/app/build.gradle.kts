@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.v2ray.ang"
+    namespace = "app.xtoray.hd"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -20,7 +20,7 @@ android {
     ndkVersion = providers.gradleProperty("NDK_VERSION").getOrElse("30.0.16248370")
 
     defaultConfig {
-        applicationId = "com.v2ray.ang"
+        applicationId = "app.xtoray.hd"
         minSdk = 24
         targetSdk = 37
         versionCode = 767
